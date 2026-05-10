@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinguaAI</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🌐 LinguaAI</div>
+
+    <div class="nav-links">
+        <div>Home</div>
+        <div>Translate</div>
+        <div>AI Voice</div>
+    </div>
+</nav>
+
+<div class="main-container">
+
+    <div class="glass-card">
+
+        <div class="title-section">
+            <h1>🪄 AI Multilingual Translator</h1>
+
+            <p>Break language barriers with intelligent translation and realistic voice output.</p>
+        </div>
+
+        <form method="POST">
+
+            <div class="box">
+
+                <div class="box-header">
+                    <h2>📝 Input Text</h2>
+                </div>
+
+                <textarea name="text" placeholder="Paste or type any language..." required>{{ request.form.text }}</textarea>
+
+            </div>
+
+            <div class="controls">
+
+                <select name="language" required>
+
+                    <option value="" disabled {% if not selected_language %}selected{% endif %}>
+                        🌍 Select Language
+                    </option>
+
+                    {% for code, name in languages.items() %}
+
+                    <option value="{{ code }}" {% if selected_language == code %}selected{% endif %}>
+                        {{ name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">✨ Translate</button>
+
+                <button type="button" onclick="clearText()" class="clear-btn">
+                    🧹 Clear
+                </button>
+
+            </div>
+
+        </form>
+
+        {% if translated_text %}
+
+        <div class="output-container">
+
+            <div class="box-header">
+                <h2>🎯 Translated Output</h2>
+            </div>
+
+            <div class="output-box">
+                <p>{{ translated_text }}</p>
+            </div>
+
+            <div class="language-detect">
+                🌍 Detected Language:
+                <span>{{ detected_language }}</span>
+            </div>
+
+            {% if selected_language in ['en','hi','te','ta','kn','ml','bn','fr','es','de','it','pt','ru','ja','ko','zh-cn','ar','tr','nl'] %}
+
+            <div class="audio-section">
+
+                <div class="sound-wave">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <audio controls autoplay>
+                    <source src="{{ url_for('static', filename='output.mp3') }}" type="audio/mpeg">
+                </audio>
+
+            </div>
+
+            {% else %}
+
+            <div class="language-detect" style="margin-top:20px;">
+                ⚠️ Voice output not available for this language.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2>🌐 LinguaAI</h2>
+
+            <p>
+                AI-powered multilingual translator with smart language detection and voice output support.
+            </p>
+        </div>
+
+        <div class="footer-links">
+
+            <h3>🚀 Features</h3>
+
+            <ul>
+                <li>✨ AI Translation</li>
+                <li>🌍 Multi-language Support</li>
+                <li>🔊 Voice Output</li>
+                <li>⚡ Fast & Accurate</li>
+            </ul>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h3>📬 Contact</h3>
+
+            <p>👨‍💻 Ashutosh Nayak</p>
+            <p>📧 ashutoshn957@gmail.com</p>
+            <p>💡 Built with Flask + Python</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 LinguaAI • All Rights Reserved
+    </div>
+
+</footer>
+
+<script>
+
+function clearText(){
+    window.location.href="/";
+}
+
+const audio=document.querySelector("audio");
+const wave=document.querySelector(".sound-wave");
+
+if(audio){
+
+    audio.onplay=()=>{
+        wave.classList.add("playing");
+    }
+
+    audio.onpause=()=>{
+        wave.classList.remove("playing");
+    }
+
+    audio.onended=()=>{
+        wave.classList.remove("playing");
+    }
+}
+
+</script>
+
+</body>
+</html>
